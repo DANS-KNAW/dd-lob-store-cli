@@ -28,7 +28,7 @@ import picocli.CommandLine.Parameters;
 import java.util.List;
 import java.util.concurrent.Callable;
 
-@Command(name = "get-transfer-by-hash", description = "Retrieve a list of transfer requests by hash")
+@Command(name = "get-transfer-by-hash", mixinStandardHelpOptions = true, description = "Retrieve a list of transfer requests by hash")
 @Slf4j
 @RequiredArgsConstructor
 public class GetTransferByHashCommand implements Callable<Integer> {

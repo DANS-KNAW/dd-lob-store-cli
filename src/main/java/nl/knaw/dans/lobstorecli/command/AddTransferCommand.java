@@ -36,7 +36,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
 
-@Command(name = "add-transfer", description = "Add a file download request to the lob-store")
+@Command(name = "add-transfer", mixinStandardHelpOptions = true, description = "Add a file download request to the lob-store")
 @Slf4j
 @RequiredArgsConstructor
 public class AddTransferCommand implements Callable<Integer> {
@@ -84,7 +84,8 @@ public class AddTransferCommand implements Callable<Integer> {
         for (int i = 0; i < requests.size(); i++) {
             TransferRequestDto request = requests.get(i);
             TransferResponseItemDto response = responses.get(i);
-            String label = requests.size() > 1 ? String.format("Item %d (%s/%d): ", i + 1, request.getDatastation(), request.getDataverseFileId()) : "";
+            String label =
+                requests.size() > 1 ? String.format("Item %d (%s/%d): ", i + 1, request.getDatastation(), request.getDataverseFileId()) : "";
 
             switch (response.getStatus()) {
                 case 201:

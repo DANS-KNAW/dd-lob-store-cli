@@ -27,7 +27,7 @@ import picocli.CommandLine.Parameters;
 
 import java.util.concurrent.Callable;
 
-@Command(name = "get-location", description = "Retrieve the location of a file by its SHA-1 hash")
+@Command(name = "get-location", mixinStandardHelpOptions = true, description = "Retrieve the location of a file by its SHA-1 hash")
 @Slf4j
 @RequiredArgsConstructor
 public class GetLocationCommand implements Callable<Integer> {

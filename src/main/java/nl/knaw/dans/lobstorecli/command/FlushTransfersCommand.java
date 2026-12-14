@@ -25,7 +25,7 @@ import picocli.CommandLine.Parameters;
 
 import java.util.concurrent.Callable;
 
-@Command(name = "flush-transfers", description = "Forces a packaging task for downloaded files for the given datastation")
+@Command(name = "flush-transfers", mixinStandardHelpOptions = true, description = "Forces a packaging task for downloaded files for the given datastation")
 @Slf4j
 @RequiredArgsConstructor
 public class FlushTransfersCommand implements Callable<Integer> {

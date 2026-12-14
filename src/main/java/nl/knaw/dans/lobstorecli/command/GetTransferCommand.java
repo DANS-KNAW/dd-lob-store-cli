@@ -27,7 +27,7 @@ import picocli.CommandLine.Parameters;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 
-@Command(name = "get-transfer", description = "Get the status of a file download request")
+@Command(name = "get-transfer", mixinStandardHelpOptions = true, description = "Get the status of a file download request")
 @Slf4j
 @RequiredArgsConstructor
 public class GetTransferCommand implements Callable<Integer> {
