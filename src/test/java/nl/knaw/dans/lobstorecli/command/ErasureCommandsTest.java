@@ -24,6 +24,8 @@ import nl.knaw.dans.lobstorecli.client.ApiException;
 import org.junit.jupiter.api.Test;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -42,15 +44,25 @@ class ErasureCommandsTest extends AbstractCommandTest {
     }
 
     @Test
-    void list_erasures_should_print_the_jobs_as_tab_separated_values() throws Exception {
-        when(api.getErasures("ds1", EraseJobStatusDto.DONE)).thenReturn(List.of(job()));
+    void list_erasures_should_print_the_jobs_as_a_table() throws Exception {
+        var running = new EraseJobDto().id(UUID.fromString("1b4e28ba-2fa1-11d2-883f-0016d3cca427")).datastation("archaeology").bucket("bucket2")
+            .status(EraseJobStatusDto.RECALLING).created(CREATED);
+        when(api.getErasures("ds1", null)).thenReturn(List.of(running, job()));
 
-        var exitCode = execute(new ListErasuresCommand(api), "--datastation", "ds1", "--status", "DONE");
+        var exitCode = execute(new ListErasuresCommand(api), "--datastation", "ds1");
 
         assertThat(exitCode).isEqualTo(0);
+        var created = local(CREATED);
+        var finished = local(CREATED.plusHours(5));
         assertThat(out().lines()).containsExactly(
-            "ID\tDATASTATION\tBUCKET\tSTATUS\tOUTCOME\tCREATED\tFINISHED",
-            ID + "\tds1\tbucket1\tDONE\tREWRITTEN\t" + CREATED + "\t" + CREATED.plusHours(5));
+            "ID                                    DATASTATION  BUCKET   STATUS     OUTCOME    CREATED              FINISHED",
+            "------------------------------------  -----------  -------  ---------  ---------  -------------------  -------------------",
+            "1b4e28ba-2fa1-11d2-883f-0016d3cca427  archaeology  bucket2  RECALLING  -          " + created + "  -",
+            ID + "  ds1          bucket1  DONE       REWRITTEN  " + created + "  " + finished);
+    }
+
+    private static String local(OffsetDateTime time) {
+        return time.atZoneSameInstant(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
     }
 
     @Test

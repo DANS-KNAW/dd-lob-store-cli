@@ -24,12 +24,15 @@ import nl.knaw.dans.lobstorecli.client.DefaultApi;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
-import java.util.Objects;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.concurrent.Callable;
 
-@Command(name = "list-erasures", mixinStandardHelpOptions = true, description = "List the erase jobs, newest first, as tab-separated values")
+@Command(name = "list-erasures", mixinStandardHelpOptions = true, description = "List the erase jobs, newest first, as a table. The times are in the local time zone; empty values are shown as -.")
 @RequiredArgsConstructor
 public class ListErasuresCommand implements Callable<Integer> {
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     @NonNull
     private final DefaultApi api;
@@ -48,17 +51,21 @@ public class ListErasuresCommand implements Callable<Integer> {
                 System.err.println("No erase jobs found");
                 return 0;
             }
-            System.out.println(String.join("\t", "ID", "DATASTATION", "BUCKET", "STATUS", "OUTCOME", "CREATED", "FINISHED"));
+            var table = new Table("ID", "DATASTATION", "BUCKET", "STATUS", "OUTCOME", "CREATED", "FINISHED");
             for (var job : jobs) {
-                System.out.println(
-                    String.join("\t", String.valueOf(job.getId()), job.getDatastation(), job.getBucket(), String.valueOf(job.getStatus()),
-                        Objects.toString(job.getOutcome(), ""), Objects.toString(job.getCreated(), ""), Objects.toString(job.getFinished(), "")));
+                table.addRow(String.valueOf(job.getId()), job.getDatastation(), job.getBucket(), String.valueOf(job.getStatus()),
+                    job.getOutcome() == null ? null : job.getOutcome().toString(), format(job.getCreated()), format(job.getFinished()));
             }
+            table.print(System.out);
             return 0;
         }
         catch (ApiException e) {
             ApiErrors.print(e);
             return 1;
         }
+    }
+
+    private static String format(OffsetDateTime time) {
+        return time == null ? null : time.atZoneSameInstant(ZoneId.systemDefault()).format(TIME_FORMAT);
     }
 }
