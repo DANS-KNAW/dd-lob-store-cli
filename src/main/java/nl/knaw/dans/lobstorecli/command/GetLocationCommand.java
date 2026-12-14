@@ -55,6 +55,13 @@ public class GetLocationCommand implements Callable<Integer> {
                 System.err.println("Location not found for the given hash in store: " + store);
                 return 1;
             }
+            else if (e.getCode() == 410) {
+                var erasure = ApiErrors.parse(e.getResponseBody());
+                System.err.println("The file was erased from the LOB store of " + store
+                    + (erasure != null && erasure.hasNonNull("erased") ? " on " + erasure.get("erased").asText() : "")
+                    + (erasure != null && erasure.hasNonNull("jobId") ? " (erase job " + erasure.get("jobId").asText() + ")" : ""));
+                return 1;
+            }
             else {
                 throw e;
             }

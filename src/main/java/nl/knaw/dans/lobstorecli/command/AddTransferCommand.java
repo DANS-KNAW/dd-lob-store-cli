@@ -47,6 +47,9 @@ public class AddTransferCommand implements Callable<Integer> {
     @ArgGroup(multiplicity = "1")
     private ExclusiveOptions exclusiveOptions;
 
+    @Option(names = { "--force" }, description = "Store the files also if they were erased from the LOB store before")
+    private boolean force;
+
     @Override
     public Integer call() throws Exception {
         List<TransferRequestDto> requests = new ArrayList<>();
@@ -66,6 +69,7 @@ public class AddTransferCommand implements Callable<Integer> {
                     request.setDataverseFileId(Long.parseLong(record.get("FILEID")));
                     request.setDatastation(record.get("DATASTATION"));
                     request.setSha1Sum(record.get("SHA1"));
+                    request.setForce(force);
                     requests.add(request);
                 }
             }
@@ -75,6 +79,7 @@ public class AddTransferCommand implements Callable<Integer> {
             request.setDataverseFileId(exclusiveOptions.single.fileId);
             request.setDatastation(exclusiveOptions.single.datastation);
             request.setSha1Sum(exclusiveOptions.single.sha1);
+            request.setForce(force);
             requests.add(request);
         }
 
@@ -96,6 +101,9 @@ public class AddTransferCommand implements Callable<Integer> {
                     break;
                 case 409:
                     System.out.println(label + "Conflict: " + response.getMessage());
+                    break;
+                case 410:
+                    System.out.println(label + "Erased: " + response.getMessage());
                     break;
                 default:
                     System.out.println(label + "Error (Status " + response.getStatus() + "): " + response.getMessage());
