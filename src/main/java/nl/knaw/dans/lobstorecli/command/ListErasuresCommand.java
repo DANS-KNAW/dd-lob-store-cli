@@ -27,6 +27,7 @@ import picocli.CommandLine.Option;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.concurrent.Callable;
 
 @Command(name = "list-erasures", mixinStandardHelpOptions = true, description = "List the erase jobs, newest first, as a table. The times are in the local time zone; empty values are shown as -.")
@@ -40,13 +41,14 @@ public class ListErasuresCommand implements Callable<Integer> {
     @Option(names = { "--datastation" }, description = "Only the jobs of this Data Station")
     private String datastation;
 
-    @Option(names = { "--status" }, description = "Only the jobs with this status: ${COMPLETION-CANDIDATES}")
-    private EraseJobStatusDto status;
+    @Option(names = { "--status" }, split = ",", paramLabel = "<status>",
+            description = "Only the jobs with one of these statuses: ${COMPLETION-CANDIDATES}. Give a comma-separated list or repeat the option.")
+    private List<EraseJobStatusDto> statuses;
 
     @Override
     public Integer call() throws Exception {
         try {
-            var jobs = api.getErasures(datastation, status);
+            var jobs = api.getErasures(datastation, statuses);
             if (jobs.isEmpty()) {
                 System.err.println("No erase jobs found");
                 return 0;

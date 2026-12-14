@@ -61,6 +61,17 @@ class ErasureCommandsTest extends AbstractCommandTest {
             ID + "  ds1          bucket1  DONE       REWRITTEN  " + created + "  " + finished);
     }
 
+    @Test
+    void list_erasures_should_accept_a_comma_separated_list_and_a_repeated_option() throws Exception {
+        var statuses = List.of(EraseJobStatusDto.RECALLING, EraseJobStatusDto.FAILED, EraseJobStatusDto.PENDING);
+        when(api.getErasures(null, statuses)).thenReturn(List.of());
+
+        var exitCode = execute(new ListErasuresCommand(api), "--status", "RECALLING,FAILED", "--status", "PENDING");
+
+        assertThat(exitCode).isEqualTo(0);
+        verify(api).getErasures(null, statuses);
+    }
+
     private static String local(OffsetDateTime time) {
         return time.atZoneSameInstant(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
     }

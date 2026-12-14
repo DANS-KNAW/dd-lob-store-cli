@@ -24,7 +24,8 @@ lob-store erase --datastation <datastation> --reason <text> \
     [--dry-run] [{ -y | --yes }] <sha1>...
 lob-store erase --datastation <datastation> --reason <text> \
     [--dry-run] [{ -y | --yes }] --from-file <path>
-lob-store list-erasures [--datastation <datastation>] [--status <status>]
+lob-store list-erasures [--datastation <datastation>] \
+    [--status <status>[,<status>...]]
 lob-store get-erasure <id>
 lob-store retry-erasure <id>
 ```
@@ -44,7 +45,8 @@ Dataverse), in any order. The names of the columns are not case-sensitive.
 
 `erase` erases files from the LOB store of a Data Station. The service does this in the background, in one erase job per bucket: the bucket is
 recalled from tape, repacked without the erased files and stored again under the same name; a bucket that holds no other files is deleted. Follow
-the jobs with `list-erasures` and `get-erasure`. Erasing must be enabled in the configuration of the service.
+the jobs with `list-erasures` and `get-erasure`; `list-erasures --status` takes one or more statuses, e.g.
+`--status RECALLING,FAILED` for the jobs that wait for a recall or have failed. Erasing must be enabled in the configuration of the service.
 
 Erasing cannot be undone. The content is gone for good, also for other files of the Data Station with the same content (the same SHA-1),
 because the LOB store keeps each content only once. Therefore `erase` first shows what will happen (which files are erased from which bucket,
