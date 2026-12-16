@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Introduction - dd-lob-store-cli</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Introduction";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> dd-lob-store-cli
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Manual</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Introduction</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#synopsis">SYNOPSIS</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#input-file">Input file</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#erasing-files">Erasing files</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#storing-an-erased-file-again">Storing an erased file again</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#command-line-completion">Command line completion</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="description/">Description</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="context/">Context</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Development</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="dev/">Overview</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">dd-lob-store-cli</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Manual</li>
+      <li class="breadcrumb-item active">Introduction</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/DANS-KNAW/dd-lob-store-cli/edit/master/docs/index.md">Edit on DANS-KNAW/dd-lob-store-cli</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="dd-lob-store-cli">dd-lob-store-cli<a class="headerlink" href="#dd-lob-store-cli" title="Permanent link">&para;</a></h1>
+<p>Provides the <code>lob-store</code> command to interact with the <code>dd-lob-store</code> service via its <a href="https://dans-knaw.github.io/dd-lob-store/swagger-ui/" target="_blank">REST API</a>.</p>
+<h2 id="synopsis">SYNOPSIS<a class="headerlink" href="#synopsis" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash"># Transfers
+lob-store add-transfer [--force] --sha1 &lt;sha1&gt; \
+    --datastation &lt;datastation&gt; &lt;fileId&gt;
+lob-store add-transfer [--force] { -i | --input-file } &lt;path&gt;
+lob-store get-transfer &lt;id&gt;
+lob-store get-transfer-by-hash [--status &lt;status&gt;] \
+    [--datastation &lt;datastation&gt;] &lt;sha1&gt;
+lob-store flush-transfers &lt;datastation&gt;
+
+# Locations
+lob-store get-location --store &lt;datastation&gt; &lt;sha1&gt;
+
+# Erasures
+lob-store erase --datastation &lt;datastation&gt; --reason &lt;text&gt; \
+    [--dry-run] [{ -y | --yes }] &lt;sha1&gt;...
+lob-store erase --datastation &lt;datastation&gt; --reason &lt;text&gt; \
+    [--dry-run] [{ -y | --yes }] --from-file &lt;path&gt;
+lob-store list-erasures [--datastation &lt;datastation&gt;] \
+    [--status &lt;status&gt;[,&lt;status&gt;...]]
+lob-store get-erasure &lt;id&gt;
+lob-store retry-erasure &lt;id&gt;
+</code></pre>
+<p>For more information on a subcommand use:</p>
+<pre><code class="language-bash">lob-store &lt;subcommand&gt; --help
+</code></pre>
+<h3 id="input-file">Input file<a class="headerlink" href="#input-file" title="Permanent link">&para;</a></h3>
+<p>The input file of <code>add-transfer</code> is a CSV file with a header row and the columns <code>DATASTATION</code>, <code>SHA1</code> and <code>FILEID</code> (the database id of the file in
+Dataverse), in any order. The names of the columns are not case-sensitive.</p>
+<h3 id="erasing-files">Erasing files<a class="headerlink" href="#erasing-files" title="Permanent link">&para;</a></h3>
+<p><code>erase</code> erases files from the LOB store of a Data Station. The service does this in the background, in one erase job per bucket: the bucket is
+recalled from tape, repacked without the erased files and stored again under the same name; a bucket that holds no other files is deleted. Follow
+the jobs with <code>list-erasures</code> and <code>get-erasure</code>; <code>list-erasures --status</code> takes one or more statuses, e.g.
+<code>--status RECALLING,FAILED</code> for the jobs that wait for a recall or have failed. Erasing must be enabled in the configuration of the service.</p>
+<p>Erasing cannot be undone. The content is gone for good, also for other files of the Data Station with the same content (the same SHA-1),
+because the LOB store keeps each content only once. Therefore <code>erase</code> first shows what will happen (which files are erased from which bucket,
+how many files the bucket keeps, and whether it is rewritten or deleted) and then asks for confirmation: type <code>yes</code> to continue. Use
+<code>--dry-run</code> to only see what would happen, and <code>--yes</code> to skip the confirmation, e.g. in a script. The request is carried out completely or not
+at all: if one of the files is not in the LOB store, has a transfer in progress, is already (being) erased, or is in a bucket with an unfinished
+erase job, nothing is erased and the command lists the causes.</p>
+<p>The reason given with <code>--reason</code> is stored with the erase jobs; use a reference such as a ticket number, and no personal data.</p>
+<p>A failed erase job keeps its bucket: no other erase job can be started for that bucket until the failed job is retried with <code>retry-erasure</code>
+(after the cause is fixed) and done. A job only fails before anything has changed.</p>
+<h3 id="storing-an-erased-file-again">Storing an erased file again<a class="headerlink" href="#storing-an-erased-file-again" title="Permanent link">&para;</a></h3>
+<p><code>add-transfer</code> refuses a file that was erased from the LOB store (<code>Erased: ...</code>), and <code>get-location</code> reports when it was erased. Use
+<code>add-transfer --force</code> to store such a file again anyway, for instance when the content was erased by mistake and is still available in the Data
+Station.</p>
+<h3 id="command-line-completion">Command line completion<a class="headerlink" href="#command-line-completion" title="Permanent link">&para;</a></h3>
+<p><code>lob-store generate-completion</code> prints a bash completion script for the CLI. Besides the commands and options, it completes the Data Station
+arguments (<code>--datastation</code>, <code>--store</code> and the argument of <code>flush-transfers</code>) with the names in the <code>datastations</code> setting of the configuration file
+of the user who runs it. These names are only used for completion; other names are still accepted. They are fixed in the script, so after changing
+the setting, generate and install the script again, e.g.:</p>
+<pre><code class="language-bash">lob-store generate-completion &gt; /etc/bash_completion.d/lob-store-completion.sh
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="description/" class="btn btn-neutral float-right" title="Description">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/DANS-KNAW/dd-lob-store-cli" class="fa fa-code-fork" style="color: #fcfcfc"> DANS-KNAW/dd-lob-store-cli</a>
+        </span>
+    
+    
+    
+      <span><a href="description/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
