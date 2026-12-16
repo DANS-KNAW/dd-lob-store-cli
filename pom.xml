@@ -43,7 +43,7 @@
     <properties>
         <main-class>nl.knaw.dans.lobstorecli.DdLobStoreCli</main-class>
         <command-name>lob-store</command-name>
-        <dd-lob-store-api.version>1.4.0-SNAPSHOT</dd-lob-store-api.version>
+        <dd-lob-store-api.version>1.4.0</dd-lob-store-api.version>
     </properties>
 
     <dependencies>
