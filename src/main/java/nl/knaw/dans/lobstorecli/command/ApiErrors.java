@@ -34,7 +34,7 @@ final class ApiErrors {
     static {
         LISTS.put("sha1Sums", "Not in the LOB store");
         LISTS.put("transfersInProgress", "Transfer in progress");
-        LISTS.put("alreadyErased", "Erased or being erased");
+        LISTS.put("alreadyErased", "Already erased");
         LISTS.put("busyBuckets", "Bucket with an unfinished erase job");
     }
 

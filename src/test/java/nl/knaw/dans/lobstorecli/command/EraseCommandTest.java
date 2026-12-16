@@ -137,7 +137,7 @@ class EraseCommandTest extends AbstractCommandTest {
             .contains("Error (status 409): Some files cannot be erased now")
             .contains("Transfer in progress: " + SHA1_A)
             .contains("Bucket with an unfinished erase job: bucket2")
-            .doesNotContain("Erased or being erased");
+            .doesNotContain("Already erased");
         verify(api, never()).addErasures(any());
     }
 
