@@ -66,4 +66,15 @@ A failed erase job keeps its bucket: no other erase job can be started for that 
 `add-transfer --force` to store such a file again anyway, for instance when the content was erased by mistake and is still available in the Data
 Station.
 
+### Command line completion
+
+`lob-store generate-completion` prints a bash completion script for the CLI. Besides the commands and options, it completes the Data Station
+arguments (`--datastation`, `--store` and the argument of `flush-transfers`) with the names in the `datastations` setting of the configuration file
+of the user who runs it. These names are only used for completion; other names are still accepted. They are fixed in the script, so after changing
+the setting, generate and install the script again, e.g.:
+
+```bash
+lob-store generate-completion > /etc/bash_completion.d/lob-store-completion.sh
+```
+
 [REST API]: {{ dd_lob_store_api }}

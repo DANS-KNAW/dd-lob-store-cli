@@ -42,7 +42,7 @@ public class GetTransferByHashCommand implements Callable<Integer> {
     @Option(names = { "--status" }, description = "Filter by status")
     private TransferStatusDto status;
 
-    @Option(names = { "--datastation" }, description = "Filter by datastation")
+    @Option(names = { "--datastation" }, description = "Filter by datastation", completionCandidates = DatastationCandidates.class)
     private String datastation;
 
     @Override

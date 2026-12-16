@@ -38,7 +38,7 @@ public class ListErasuresCommand implements Callable<Integer> {
     @NonNull
     private final DefaultApi api;
 
-    @Option(names = { "--datastation" }, description = "Only the jobs of this Data Station")
+    @Option(names = { "--datastation" }, description = "Only the jobs of this Data Station", completionCandidates = DatastationCandidates.class)
     private String datastation;
 
     @Option(names = { "--status" }, split = ",", paramLabel = "<status>",

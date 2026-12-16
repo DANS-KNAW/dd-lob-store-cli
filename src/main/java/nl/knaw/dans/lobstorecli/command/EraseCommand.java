@@ -52,7 +52,10 @@ public class EraseCommand implements Callable<Integer> {
     @NonNull
     private final DefaultApi api;
 
-    @Option(names = { "--datastation" }, description = "Shortname of the Data Station", required = true)
+    @Option(names = { "--datastation" },
+            description = "Shortname of the Data Station",
+            required = true,
+            completionCandidates = DatastationCandidates.class)
     private String datastation;
 
     @Option(names = { "--reason" },

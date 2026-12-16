@@ -125,7 +125,10 @@ public class AddTransferCommand implements Callable<Integer> {
         @Option(names = { "--sha1" }, description = "SHA-1 checksum of the file", required = true)
         private String sha1;
 
-        @Option(names = { "--datastation" }, description = "Shortname of the datastation", required = true)
+        @Option(names = { "--datastation" },
+                description = "Shortname of the datastation",
+                required = true,
+                completionCandidates = DatastationCandidates.class)
         private String datastation;
 
         @Parameters(index = "0", description = "File ID to download")
