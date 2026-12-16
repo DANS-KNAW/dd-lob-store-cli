@@ -33,7 +33,7 @@ public class FlushTransfersCommand implements Callable<Integer> {
     @NonNull
     private final DefaultApi api;
 
-    @Parameters(index = "0", description = "The name of the datastation to flush transfers for")
+    @Parameters(index = "0", description = "The name of the datastation to flush transfers for", completionCandidates = DatastationCandidates.class)
     private String datastation;
 
     @Override

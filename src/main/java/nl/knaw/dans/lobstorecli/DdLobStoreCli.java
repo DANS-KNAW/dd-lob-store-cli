@@ -23,6 +23,7 @@ import nl.knaw.dans.lib.util.PicocliVersionProvider;
 import nl.knaw.dans.lobstorecli.client.ApiClient;
 import nl.knaw.dans.lobstorecli.client.DefaultApi;
 import nl.knaw.dans.lobstorecli.command.AddTransferCommand;
+import nl.knaw.dans.lobstorecli.command.DatastationCandidates;
 import nl.knaw.dans.lobstorecli.command.EraseCommand;
 import nl.knaw.dans.lobstorecli.command.FlushTransfersCommand;
 import nl.knaw.dans.lobstorecli.command.GetErasureCommand;
@@ -52,6 +53,7 @@ public class DdLobStoreCli extends AbstractCommandLineApp<DdLobStoreCliConfig> {
     @Override
     public void configureCommandLine(CommandLine commandLine, DdLobStoreCliConfig config) {
         log.debug("Configuring command line");
+        DatastationCandidates.setDatastations(config.getDatastations());
         DefaultApi api = new ClientProxyBuilder<ApiClient, DefaultApi>()
             .apiClientCtor(ApiClient::new)
             .proxyCtor(DefaultApi::new)

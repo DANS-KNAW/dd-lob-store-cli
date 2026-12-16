@@ -35,7 +35,10 @@ public class GetLocationCommand implements Callable<Integer> {
     @NonNull
     private final DefaultApi api;
 
-    @Option(names = { "--store" }, description = "The name of the datastation whose LOB store to query", required = true)
+    @Option(names = { "--store" },
+            description = "The name of the datastation whose LOB store to query",
+            required = true,
+            completionCandidates = DatastationCandidates.class)
     private String store;
 
     @Parameters(index = "0", description = "The SHA-1 hash of the file")
